@@ -1,0 +1,20 @@
+import { defineFacet, Translations } from '@earendil-works/pi-roam/v1';
+import { AppsIcon, appView, useRegistry } from '@earendil-works/pi-roam/v1/web';
+import { SessionParts } from '@earendil-works/pi-roam/v1/web/transcript';
+import { testPlugin } from './plugin.ts';
+const messages = testPlugin.messages({en: {title: 'Preview fixture'}});
+function Test() {
+ const entry = useRegistry(SessionParts)?.find(p => p.part === 'roman.local-preview.pane');
+ if (!entry) return null;
+ const Pane = entry.component;
+ return <div data-placement={entry.placement} data-opens={entry.opens} style={{height:'80vh',width:'45vw'}}>
+  {/* Coding's areaView is a flex column with a minimum, not a definite height. */}
+  <div style={{display:'flex',flexDirection:'column',minHeight:'100%',boxSizing:'border-box',padding:'6px 16px'}}>
+   <Pane session="test" conversation="main" piece={[]} onPiece={()=>{}}/>
+  </div>
+ </div>;
+}
+export default defineFacet((_host,self)=>{
+ self.contribute(Translations, messages.translations);
+ appView(self,{id:testPlugin.app('app'),title:messages.message('title'),icon:AppsIcon,component:Test});
+});

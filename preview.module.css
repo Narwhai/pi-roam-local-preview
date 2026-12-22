@@ -1,0 +1,110 @@
+.pane {
+	display: flex;
+	flex-direction: column;
+	/* Coding's host has only a minimum height. Grow into it without sizing to the iframe. */
+	flex: 1;
+	contain: size;
+	min-block-size: 0;
+	inline-size: 100%;
+	min-inline-size: 0;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-secondary);
+}
+.bar {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 8px;
+	border-block-end: 1px solid var(--semantic-color-border-secondary);
+}
+.bar input,
+.bar button {
+	font: inherit;
+	color: inherit;
+	background: var(--semantic-color-background-fill-secondary);
+	padding: 4px 8px;
+	border-radius: 6px;
+	border: 0;
+	block-size: 30px;
+	box-sizing: border-box;
+}
+.bar input {
+	flex: 1;
+	min-inline-size: 0;
+}
+.bar button {
+	display: grid;
+	place-items: center;
+	cursor: pointer;
+	min-inline-size: 34px;
+}
+.bar button:disabled {
+	opacity: 0.4;
+	cursor: default;
+}
+.bar button:enabled:hover {
+	background: var(--semantic-color-background-fill-secondary-hover);
+}
+.error {
+	color: var(--semantic-color-text-warning);
+	padding: 4px 8px;
+}
+.pane iframe {
+	border: 0;
+	flex: 1;
+	inline-size: 100%;
+	min-block-size: 0;
+	background: white;
+}
+.servers {
+	max-inline-size: 26rem;
+}
+.server {
+	display: flex;
+	justify-content: space-between;
+	gap: 24px;
+	min-inline-size: 0;
+}
+.from {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: var(--semantic-color-text-secondary);
+}
+.start {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	inline-size: 100%;
+	max-inline-size: 28rem;
+	box-sizing: border-box;
+	margin-inline: auto;
+	padding: 48px 16px 16px;
+	overflow-y: auto;
+}
+.start h2,
+.start p {
+	margin: 0;
+	font: inherit;
+}
+.start button {
+	font: inherit;
+	color: inherit;
+	background: var(--semantic-color-background-fill-secondary);
+	padding: 10px 12px;
+	border: 0;
+	border-radius: 6px;
+	cursor: pointer;
+}
+.start button:enabled:hover {
+	background: var(--semantic-color-background-fill-secondary-hover);
+}
+.start .again {
+	align-self: start;
+	background: none;
+	padding: 6px 12px;
+	color: var(--semantic-color-text-secondary);
+}
+.start .hint {
+	color: var(--semantic-color-text-secondary);
+}

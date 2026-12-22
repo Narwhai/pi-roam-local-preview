@@ -1,0 +1,8 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "roman.local-preview",
+	"version": "0.3.0",
+	"title": "Local Preview",
+	"description": "A local dev server beside Chat: pick one that is running, type an address, or let an agent open it.",
+	"requires": ["pi.environments", "pi.files", "pi.harness", "pi.transcript"]
+}
